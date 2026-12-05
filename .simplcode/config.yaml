@@ -1,0 +1,4 @@
+slug: shad
+type: github
+remote: mp-lb/shad
+setupCommand: zap task worktree-setup

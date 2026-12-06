@@ -1,4 +1,6 @@
 slug: shad
 type: github
 remote: mp-lb/shad
+emoji: 👓
+description: MAP Lab shadcn/ui registry.
 setupCommand: zap task worktree-setup

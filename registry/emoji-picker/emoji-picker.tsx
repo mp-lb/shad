@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 
 type EmojiPickerPanelProps = {
-  onClear?: () => void;
+  onClear?: (() => void) | undefined;
   onSelect: (emoji: string) => void;
 };
 

@@ -189,6 +189,25 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:component",
+      "title": "Emoji Picker",
+      "description": "A searchable emoji picker in a popover, with a strict single-emoji check for validating stored values.",
+      "dependencies": ["frimousse"],
+      "registryDependencies": ["popover"],
+      "categories": ["forms", "input"],
+      "files": [
+        {
+          "path": "registry/emoji-picker/emoji-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/emoji-picker/is-single-emoji.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "ui-states",
       "type": "registry:component",
       "title": "UI States",

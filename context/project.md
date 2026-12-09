@@ -12,9 +12,9 @@ Component tests belong in `tests/*.test.ts` and run with `zap t test`, using `ts
 
 ## Documentation
 
-Keep Shad-specific documentation under `docs/`. Public component documentation is part of this project; shared standards and extensions stay in Forum.
+Keep Shad-specific documentation under `docs/`. Public component documentation is part of this project; shared standards are the `fssstack-*` skills and extensions stay in Forum.
 
-This project has no dedicated Forum store or `.forum/` sync configuration. Read shared standards with `fm read <file>.md --store mp-lb/dev` (list them with `fm ls --store mp-lb/dev`). Read shared extensions with `fm read shared/fssstack/extensions/<extension>/README.md --store mp-lb/stackforge` (list them with `fm ls shared/fssstack/extensions --store mp-lb/stackforge`).
+This project has no dedicated Forum store or `.forum/` sync configuration.
 
 
 ### Component documentation

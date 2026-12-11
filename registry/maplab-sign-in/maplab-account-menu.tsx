@@ -22,7 +22,10 @@ type MapLabAccountMenuProps = {
   className?: string;
 };
 
-/** The signed-in person's avatar, opening their account and sign out. */
+/**
+ * The signed-in person's avatar, opening their account and sign out.
+ * Works with both the Radix and Base UI styles of the dropdown menu.
+ */
 export function MapLabAccountMenu({
   user,
   onSignOut,
@@ -51,15 +54,15 @@ export function MapLabAccountMenu({
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {manageUrl ? (
-          <DropdownMenuItem asChild>
-            <a href={manageUrl} target="_blank" rel="noreferrer">
-              Manage account
-            </a>
+          <DropdownMenuItem
+            onClick={() => window.open(manageUrl, "_blank", "noopener")}
+          >
+            Manage account
           </DropdownMenuItem>
         ) : null}
         {children}
         {manageUrl || children ? <DropdownMenuSeparator /> : null}
-        <DropdownMenuItem onSelect={onSignOut}>Sign out</DropdownMenuItem>
+        <DropdownMenuItem onClick={onSignOut}>Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

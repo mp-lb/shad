@@ -16,6 +16,7 @@
     "json-viewer",
     "structured-log-viewer",
     "full-screen-state",
-    "full-screen-code-entry"
+    "full-screen-code-entry",
+    "maplab-sign-in"
   ]
 }

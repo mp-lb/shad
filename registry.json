@@ -433,6 +433,43 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "maplab-sign-in",
+      "type": "registry:component",
+      "title": "MAP Lab Sign-in",
+      "description": "The sign-in button, signed-out page and account menu every MAP Lab product shows. Wire them to useMapLabAccount from @mp-lb/maplab-accounts.",
+      "registryDependencies": [
+        "button",
+        "avatar",
+        "dropdown-menu"
+      ],
+      "categories": [
+        "auth",
+        "users"
+      ],
+      "files": [
+        {
+          "path": "registry/maplab-sign-in/maplab-sign-in-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/maplab-sign-in/maplab-signed-out.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/maplab-sign-in/maplab-account-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/maplab-sign-in/maplab-account-user.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/maplab-sign-in/maplab-initials.ts",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

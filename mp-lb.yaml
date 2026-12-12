@@ -7,5 +7,6 @@ emoji: 👓
 description: MAP Lab shadcn/ui registry.
 tags:
   - mp-lb
+  - experiment
   - arcnet
 setupCommand: zap task worktree-setup

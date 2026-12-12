@@ -1,0 +1,11 @@
+# MAP Lab repo manifest. Edit this file; .simplkode/config.yaml is derived from it.
+slug: shad
+name: Shad
+type: github
+remote: mp-lb/shad
+emoji: 👓
+description: MAP Lab shadcn/ui registry.
+tags:
+  - mp-lb
+  - arcnet
+setupCommand: zap task worktree-setup

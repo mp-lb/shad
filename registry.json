@@ -18,6 +18,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/desktop-download/detect-mac-arch.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/desktop-download/arcnet-desktop-installers.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/desktop-download/desktop-download.css",
           "type": "registry:component"
         }

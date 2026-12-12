@@ -1,8 +1,11 @@
+import { detectMacArch } from "./detect-mac-arch";
+
 export type DesktopDownload = {
   url: string;
   label: string;
-  platform: "macos" | "windows" | "linux";
-  format?: "deb" | "rpm";
+  platform: "macos" | "windows" | "linux" | "ios";
+  format?: "deb" | "rpm" | "appimage";
+  arch?: "arm64" | "x64";
 };
 
 const escapeHtml = (value: string) =>
@@ -38,8 +41,8 @@ export const renderDesktopDownload = (
 
   const choices = available
     .map(
-      ({ url, label, platform, format }) =>
-        `<li><a href="${escapeHtml(url)}" data-platform="${escapeHtml(platform)}" data-format="${escapeHtml(format ?? "")}">${escapeHtml(label)}</a></li>`,
+      ({ url, label, platform, format, arch }) =>
+        `<li><a href="${escapeHtml(url)}" data-platform="${escapeHtml(platform)}" data-format="${escapeHtml(format ?? "")}" data-arch="${escapeHtml(arch ?? "")}">${escapeHtml(label)}</a></li>`,
     )
     .join("");
 
@@ -55,27 +58,52 @@ export const renderDesktopDownload = (
   </div>`;
 };
 
+// Picks the installer for the visitor's OS, architecture and Linux distro.
+// Mac browsers don't say which chip they run on, so pass macArch when it's
+// known (see detectMacArch); otherwise Apple Silicon is recommended.
 export const recommendDesktopDownload = <
-  Option extends Pick<DesktopDownload, "platform" | "format">,
+  Option extends Pick<DesktopDownload, "platform" | "format" | "arch">,
 >(
   options: readonly Option[],
   userAgent: string,
+  macArch?: DesktopDownload["arch"],
 ) => {
-  if (/Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(userAgent)) return undefined;
+  if (/iPhone|iPad|iPod/i.test(userAgent))
+    return options.find(({ platform }) => platform === "ios");
+  if (/Android|Mobile|CrOS/i.test(userAgent)) return undefined;
   if (/Windows/i.test(userAgent) && !/ARM|aarch64/i.test(userAgent))
     return options.find(({ platform }) => platform === "windows");
-  if (/Macintosh|Mac OS X/i.test(userAgent))
-    return options.find(({ platform }) => platform === "macos");
-  if (!/Linux/i.test(userAgent) || /ARM|aarch64/i.test(userAgent))
-    return undefined;
 
-  const linux = options.filter(({ platform }) => platform === "linux");
+  if (/Macintosh|Mac OS X/i.test(userAgent)) {
+    const mac = options.filter(({ platform }) => platform === "macos");
+    const find = (arch: DesktopDownload["arch"]) =>
+      mac.find((option) => (option.arch ?? "arm64") === arch);
+    // Apple Silicon runs Intel builds through Rosetta; not the other way round.
+    return macArch === "x64" ? find("x64") : (find("arm64") ?? find("x64"));
+  }
+
+  if (!/Linux/i.test(userAgent)) return undefined;
+  const arch = /aarch64|arm64/i.test(userAgent)
+    ? "arm64"
+    : /ARM/i.test(userAgent)
+      ? undefined
+      : "x64";
+
+  const linux = options.filter(
+    (option) => option.platform === "linux" && (option.arch ?? "x64") === arch,
+  );
+
   if (/Fedora|RHEL|Red Hat|CentOS|SUSE|Rocky|AlmaLinux/i.test(userAgent))
     return linux.find(({ format }) => format === "rpm");
   if (/Ubuntu|Debian|Linux Mint/i.test(userAgent))
     return linux.find(({ format }) => format === "deb");
 
-  return linux.find(({ format }) => format === "deb") ?? linux[0];
+  // Linux browsers rarely name their distro: an AppImage runs on any.
+  return (
+    linux.find(({ format }) => format === "appimage") ??
+    linux.find(({ format }) => format === "deb") ??
+    linux[0]
+  );
 };
 
 export const enhanceDesktopDownload = (
@@ -97,14 +125,15 @@ export const enhanceDesktopDownload = (
     root.querySelectorAll<HTMLAnchorElement>("a[data-platform]"),
     (link) => ({
       platform: link.dataset.platform as DesktopDownload["platform"],
-      format: link.dataset.format as DesktopDownload["format"],
+      format: (link.dataset.format || undefined) as DesktopDownload["format"],
+      arch: (link.dataset.arch || undefined) as DesktopDownload["arch"],
       link,
     }),
   );
 
-  const preferred = recommendDesktopDownload(options, userAgent);
-
-  if (preferred) {
+  const recommend = (macArch?: DesktopDownload["arch"]) => {
+    const preferred = recommendDesktopDownload(options, userAgent, macArch);
+    if (!preferred) return preferred;
     primary.href = preferred.link.href;
     primary.setAttribute(
       "aria-label",
@@ -112,7 +141,14 @@ export const enhanceDesktopDownload = (
     );
     label.textContent = "Download";
     hint.textContent = preferred.link.textContent;
-  }
+    return preferred;
+  };
+
+  // Mac browsers don't say which chip they run on, so look closer.
+  if (recommend()?.platform === "macos")
+    void detectMacArch(navigator, root.ownerDocument).then((arch) => {
+      if (arch) recommend(arch);
+    });
 
   const dismiss = (event: Event) => {
     if (event.target instanceof Node && !details.contains(event.target))

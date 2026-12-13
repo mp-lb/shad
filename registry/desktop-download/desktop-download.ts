@@ -4,7 +4,7 @@ export type DesktopDownload = {
   url: string;
   label: string;
   platform: "macos" | "windows" | "linux" | "ios";
-  format?: "deb" | "rpm" | "appimage";
+  format?: "deb" | "rpm" | "appimage" | "flatpak";
   arch?: "arm64" | "x64";
 };
 
@@ -98,7 +98,8 @@ export const recommendDesktopDownload = <
   if (/Ubuntu|Debian|Linux Mint/i.test(userAgent))
     return linux.find(({ format }) => format === "deb");
 
-  // Linux browsers rarely name their distro: an AppImage runs on any.
+  // Linux browsers rarely name their distro: an AppImage runs on any. A
+  // Flatpak is never recommended: only people who use Flatpak want one.
   return (
     linux.find(({ format }) => format === "appimage") ??
     linux.find(({ format }) => format === "deb") ??

@@ -3,7 +3,7 @@ import type { DesktopDownload } from "./desktop-download";
 type Installer = Omit<DesktopDownload, "url"> & { name: string };
 
 // Each Linux architecture's package names: Debian's, then RPM's (which
-// AppImage shares), then the label.
+// AppImage and Flatpak share), then the label.
 const linuxArches = {
   x64: ["amd64", "x86_64", "x86-64"],
   arm64: ["arm64", "aarch64", "arm64"],
@@ -15,11 +15,13 @@ const linuxInstallers = (slug: string, arch: keyof typeof linuxArches): Installe
     { name: `${slug}-linux-${deb}.deb`, label: `Linux · Debian / Ubuntu (.deb, ${label})`, platform: "linux", format: "deb", arch },
     { name: `${slug}-linux-${rpm}.rpm`, label: `Linux · Fedora / RPM-based (.rpm, ${label})`, platform: "linux", format: "rpm", arch },
     { name: `${slug}-linux-${rpm}.AppImage`, label: `Linux · AppImage (any distro, ${label})`, platform: "linux", format: "appimage", arch },
+    { name: `${slug}-linux-${rpm}.flatpak`, label: `Linux · Flatpak (${label})`, platform: "linux", format: "flatpak", arch },
   ];
 };
 
-// The installers ArcNet releases for every desktop app, by file name. Offer
-// only these allowlisted names from an app's release feed.
+// The installers ArcNet can release for a desktop app, by file name (Flatpak
+// only for apps that opt in). Offer only these allowlisted names that the
+// app's release feed lists.
 export const arcnetDesktopInstallers = (slug: string): Installer[] => [
   { name: `${slug}-arm64.dmg`, label: "macOS · Apple Silicon (.dmg)", platform: "macos", arch: "arm64" },
   { name: `${slug}-x64.dmg`, label: "macOS · Intel (.dmg)", platform: "macos", arch: "x64" },

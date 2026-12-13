@@ -25,9 +25,11 @@ test("lists every installer ArcNet releases", () => {
       "app-linux-amd64.deb",
       "app-linux-x86_64.rpm",
       "app-linux-x86_64.AppImage",
+      "app-linux-x86_64.flatpak",
       "app-linux-arm64.deb",
       "app-linux-aarch64.rpm",
       "app-linux-aarch64.AppImage",
+      "app-linux-aarch64.flatpak",
     ],
   );
 });
@@ -52,6 +54,8 @@ test("falls back when the platform is unsupported or its package is missing", ()
   assert.equal(recommended("X11; Linux armv7l"), undefined);
   const withoutRpm = downloads.filter(({ format }) => format !== "rpm");
   assert.equal(recommended("Fedora Linux x86_64", undefined, withoutRpm), undefined);
+  const flatpakOnly = downloads.filter(({ format }) => format === "flatpak");
+  assert.equal(recommended("Linux x86_64", undefined, flatpakOnly), "app-linux-x86_64.flatpak");
   const debOnly = downloads.filter(({ format }) => format === "deb");
   assert.equal(recommended("Linux x86_64", undefined, debOnly), "app-linux-amd64.deb");
   const intelMac = downloads.filter(({ name }) => !name.includes("arm64.dmg"));

@@ -219,7 +219,7 @@
       "name": "ui-states",
       "type": "registry:component",
       "title": "UI States",
-      "description": "Reusable loading, empty, error, retry, and success states with a MAP Lab dotmatrix loader.",
+      "description": "Reusable loading, empty, error, retry, success and page-not-found states with a MAP Lab dotmatrix loader.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button"],
       "categories": ["feedback", "dashboard", "layout"],
@@ -228,6 +228,16 @@
           "path": "registry/ui-states/full-screen-loading.tsx",
           "type": "registry:component",
           "target": "@components/ui-states/full-screen-loading.tsx"
+        },
+        {
+          "path": "registry/ui-states/page-not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/ui-states/page-not-found.tsx"
+        },
+        {
+          "path": "registry/ui-states/dotm-404.tsx",
+          "type": "registry:component",
+          "target": "@components/ui-states/dotm-404.tsx"
         },
         {
           "path": "registry/ui-states/ui-states.tsx",

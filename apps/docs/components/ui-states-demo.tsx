@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { FullScreenLoading } from "../../../registry/ui-states/full-screen-loading";
+import { PageNotFound } from "../../../registry/ui-states/page-not-found";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,9 @@ export function UiStatesDemo() {
     <div className="grid gap-6">
       <div className="rounded-lg border">
         <FullScreenLoading className="min-h-64" label="Loading application" />
+      </div>
+      <div className="rounded-lg border">
+        <PageNotFound className="min-h-96" />
       </div>
       <div className="flex flex-wrap items-center gap-4 rounded-lg border p-4">
         <MapLabLoader size="sm" />

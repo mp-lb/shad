@@ -9,16 +9,6 @@ tasks:
     cmds:
       - pnpm ci:lint-tests
       - pnpm ci:typecheck-tests
-  context-build:
-    cmds:
-      - |
-        set -eu
-        context_temp=$(mktemp -d)
-        trap 'rm -rf "$context_temp"' EXIT
-        mdcompile context/index.md --silent -o "$context_temp/local.md"
-        fm compile --stdin -o "$context_temp/shared.md" < "$context_temp/local.md"
-        cp "$context_temp/shared.md" AGENTS.md
-        cp "$context_temp/shared.md" CLAUDE.md
   worktree-setup:
     cmds:
       - pnpm install --frozen-lockfile

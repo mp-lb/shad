@@ -10,7 +10,7 @@ export default function EmojiPickerPage() {
         <PageHeader
           title="Emoji Picker"
           description="A searchable emoji picker in a popover, with a strict single-emoji check for validating stored values."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/emoji-picker.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/emoji-picker.json"
         />
         <EmojiPickerDemo />
       </div>

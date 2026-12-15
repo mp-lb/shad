@@ -3,13 +3,13 @@ project: shad
 environment: mp-lb
 repository: mp-lb/shad
 vercel:
-  dnsZone: mp-lb.dev
+  dnsZone: mplb.dev
   sites:
     docs:
-      domain: shad.mp-lb.dev
+      domain: shad.mplb.dev
       aliases:
-        - domain: shad.mplb.dev
-          dnsZone: mplb.dev
+        - domain: shad.mp-lb.dev
+          dnsZone: mp-lb.dev
       mode: new
       projectName: arcnet.shad.docs
       root: .

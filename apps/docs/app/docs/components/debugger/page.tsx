@@ -10,7 +10,7 @@ export default function DebuggerPage() {
         <PageHeader
           title="Debugger"
           description="A compact runtime data panel for local browser storage, queues, transports, and other development-only state."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/debugger.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/debugger.json"
         />
         <DebuggerDemo />
       </div>

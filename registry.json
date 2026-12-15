@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "mp-lb-shad",
-  "homepage": "https://shad.mp-lb.dev",
+  "homepage": "https://shad.mplb.dev",
   "items": [
     {
       "name": "desktop-download",
@@ -377,7 +377,7 @@
       "title": "Structured Log Viewer",
       "description": "Expandable structured event log viewer with configurable dot-path headline fields and raw JSON detail rows.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["https://shad.mp-lb.dev/r/json-viewer.json"],
+      "registryDependencies": ["https://shad.mplb.dev/r/json-viewer.json"],
       "categories": ["dev-tools", "dashboard", "observability"],
       "files": [
         {
@@ -440,7 +440,7 @@
       "registryDependencies": [
         "input-otp",
         "button",
-        "https://shad.mp-lb.dev/r/full-screen-state.json"
+        "https://shad.mplb.dev/r/full-screen-state.json"
       ],
       "dependencies": [
         "input-otp"

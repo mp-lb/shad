@@ -10,7 +10,7 @@ export default function StructuredLogViewerPage() {
         <PageHeader
           title="Structured Log Viewer"
           description="Show compact event headlines, expand rows, and inspect the full raw JSON payload."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/structured-log-viewer.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/structured-log-viewer.json"
         />
         <StructuredLogViewerDemo />
       </div>

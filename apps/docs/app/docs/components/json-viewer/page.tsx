@@ -10,7 +10,7 @@ export default function JsonViewerPage() {
         <PageHeader
           title="JSON Viewer"
           description="Browse structured payloads with collapsible nodes, search, and path copying."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/json-viewer.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/json-viewer.json"
         />
         <JsonViewerDemo />
       </div>

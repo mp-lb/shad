@@ -10,7 +10,7 @@ export default function ModalPage() {
         <PageHeader
           title="Modal"
           description="Alert, standard, and fullscreen modal shells with fixed headers, fixed footers, and scrollable bodies."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/modal.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/modal.json"
         />
         <ModalDemo />
       </div>

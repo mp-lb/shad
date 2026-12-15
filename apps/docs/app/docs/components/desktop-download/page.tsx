@@ -9,7 +9,7 @@ export default function DesktopDownloadPage() {
         <PageHeader
           title="Desktop Download"
           description="Recommend a desktop installer and offer every available package in a dropdown."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/desktop-download.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/desktop-download.json"
         />
         <DesktopDownloadDemo />
       </div>

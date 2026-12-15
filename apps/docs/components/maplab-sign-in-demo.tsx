@@ -18,7 +18,7 @@ export function MapLabSignInDemo() {
             <span className="text-sm font-medium">Example product</span>
             <MapLabAccountMenu
               user={user}
-              manageUrl="https://mp-lb.dev"
+              manageUrl="https://mplb.dev"
               onSignOut={() => setSignedIn(false)}
             >
               <DropdownMenuItem>Settings</DropdownMenuItem>

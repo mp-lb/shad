@@ -10,7 +10,7 @@ export default function UiStatesPage() {
         <PageHeader
           title="UI States"
           description="Reusable loading, empty, error, retry, success and page-not-found states with a MAP Lab loader."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/ui-states.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/ui-states.json"
         />
         <p className="text-sm text-muted-foreground">
           Use <code>FullScreenLoading</code> while the application or session is

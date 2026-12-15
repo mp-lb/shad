@@ -10,7 +10,7 @@ export default function AvatarStackPage() {
         <PageHeader
           title="Avatar Stack"
           description="Overlapping avatar row with size presets, CSS-variable sizing, an overflow count, and bring-your-own circle content."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/avatar-stack.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/avatar-stack.json"
         />
         <AvatarStackDemo />
       </div>

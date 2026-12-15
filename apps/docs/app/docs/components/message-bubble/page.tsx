@@ -9,7 +9,7 @@ export default function MessageBubblePage() {
       <PageHeader
         title="Message Bubble"
         description="Incoming and outgoing chat rows with a pluggable shadcn Avatar slot."
-        install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/message-bubble.json"
+        install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/message-bubble.json"
       />
       <div className="mt-6">
         <MessageBubbleDemo />

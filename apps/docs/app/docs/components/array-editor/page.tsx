@@ -10,7 +10,7 @@ export default function ArrayEditorPage() {
         <PageHeader
           title="List Editor"
           description="A sortable list with customizable row content and inline create and edit forms. ArrayEditor remains available for existing consumers."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/list-editor.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/list-editor.json"
         />
         <ArrayEditorDemo />
         <div className="space-y-3 text-sm">

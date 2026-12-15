@@ -9,7 +9,7 @@ export default function FullScreenStatePage() {
         <PageHeader
           title="Full Screen State"
           description="A flexible layout for a full-screen state."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/full-screen-state.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/full-screen-state.json"
         />
         <FullScreenStateDemo />
         <p className="text-sm text-muted-foreground">

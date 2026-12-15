@@ -9,7 +9,7 @@ export default function ChatContainerPage() {
       <PageHeader
         title="Chat Container"
         description="A scrollable chat viewport with follow and jump-to-latest behavior."
-        install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/chat-container.json"
+        install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/chat-container.json"
       />
       <div className="mt-6">
         <ChatContainerDemo />

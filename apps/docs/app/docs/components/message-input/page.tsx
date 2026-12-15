@@ -14,7 +14,7 @@ export default function MessageInputPage() {
         <PageHeader
           title="Message Input"
           description="AI chat composer with entity mentions, optional slash commands, async suggestions, and submit metadata."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/message-input.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/message-input.json"
         />
         <MessageInputDemo />
         <div className="grid gap-3">

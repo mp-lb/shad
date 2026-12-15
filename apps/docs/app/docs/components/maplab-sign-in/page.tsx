@@ -11,7 +11,7 @@ export default function MapLabSignInPage() {
         <PageHeader
           title="MAP Lab Sign-in"
           description="The sign-in button, signed-out page and account menu every MAP Lab product shows. They only render: wire them to useMapLabAccount from @mp-lb/maplab-accounts, which signs in and keeps the tokens."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/maplab-sign-in.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/maplab-sign-in.json"
         />
         <MapLabSignInDemo />
         <p className="text-sm text-muted-foreground">

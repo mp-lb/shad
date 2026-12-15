@@ -10,7 +10,7 @@ export default function InspectorPage() {
         <PageHeader
           title="Inspector"
           description="Floating inspectors, docked debuggers, and compact tabs/lists for localhost development tools."
-          install="pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/inspector.json"
+          install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/inspector.json"
         />
         <InspectorDemo />
       </div>

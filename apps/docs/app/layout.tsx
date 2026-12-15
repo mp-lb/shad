@@ -4,7 +4,7 @@ import { RootProvider } from "fumadocs-ui/provider/next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shad.mp-lb.dev"),
+  metadataBase: new URL("https://shad.mplb.dev"),
   title: {
     default: "@mp-lb/shad",
     template: "%s | @mp-lb/shad",

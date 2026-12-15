@@ -32,5 +32,5 @@ pnpm registry:build
 Install the structured log viewer from a deployed registry:
 
 ```bash
-pnpm dlx shadcn@latest add https://shad.mp-lb.dev/r/structured-log-viewer.json
+pnpm dlx shadcn@latest add https://shad.mplb.dev/r/structured-log-viewer.json
 ```

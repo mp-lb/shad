@@ -7,6 +7,9 @@ vercel:
   sites:
     docs:
       domain: shad.mp-lb.dev
+      aliases:
+        - domain: shad.mplb.dev
+          dnsZone: mplb.dev
       mode: new
       projectName: arcnet.shad.docs
       root: .

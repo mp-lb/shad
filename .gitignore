@@ -10,8 +10,6 @@ apps/docs/.vitepress/dist
 apps/docs/public/r
 .DS_Store
 
-# Agent files are compiled from context/index.md and committed.
-
 # Zapper instance state
 .zap/
 .forum/

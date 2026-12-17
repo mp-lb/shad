@@ -8,7 +8,7 @@
       "type": "registry:component",
       "title": "Theme controls",
       "description": "Choose a mode, tone and interface font with the MAP Lab theme.",
-      "dependencies": ["@mp-lb/theme@github:mp-lb/shad#edda33c88487702d5ed37b525572e8ed7beb5dd7"],
+      "dependencies": ["@mp-lb/theme@github:mp-lb/shad#0cc845165876d29e3e1bf8ed227a27e59a67afd8"],
       "registryDependencies": ["button", "dropdown-menu", "tabs"],
       "files": [
         {

@@ -14,10 +14,10 @@ export default function ThemeControlsPage() {
         />
         <ThemeControlsDemo />
         <p>
-          Replace the generated palette with{" "}
-          <code>@import "@mp-lb/theme/styles.css";</code> after the shadcn
-          imports. Map body and heading fonts to <code>--app-font-body</code>{" "}
-          and <code>--app-font-display</code>.
+          Replace the generated palette, Tailwind mappings and base rules with{" "}
+          <code>@import "@mp-lb/theme/tailwind.css";</code> after the shadcn
+          imports. Use standard radius utilities for square controls and reserve{" "}
+          <code>rounded-full</code> for circles such as avatars and status dots.
         </p>
         <p>
           Mount <code>ThemeProvider</code> from <code>@mp-lb/theme</code> with a

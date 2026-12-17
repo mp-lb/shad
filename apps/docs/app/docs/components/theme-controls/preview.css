@@ -1,0 +1,20 @@
+/* Keep the docs site's own unlayered colours in control outside the sample. */
+@import "@mp-lb/theme/styles.css" layer(theme-sample);
+
+.theme-sample {
+  background: var(--warm-gray-1);
+  color: var(--foreground);
+}
+
+/* The light sample can be nested inside the docs site's dark root. */
+.theme-sample.light {
+  color: oklch(0.145 0 0);
+}
+
+.theme-sample.light.theme-warm {
+  background: oklch(0.976 0.006 58);
+}
+
+.theme-sample.theme-noir {
+  color: var(--foreground);
+}

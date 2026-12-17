@@ -4,6 +4,21 @@
   "homepage": "https://shad.mplb.dev",
   "items": [
     {
+      "name": "theme-controls",
+      "type": "registry:component",
+      "title": "Theme controls",
+      "description": "Choose a mode, tone and interface font with the MAP Lab theme.",
+      "dependencies": ["@mp-lb/theme@github:mp-lb/shad#edda33c88487702d5ed37b525572e8ed7beb5dd7"],
+      "registryDependencies": ["button", "dropdown-menu", "tabs"],
+      "files": [
+        {
+          "path": "registry/theme-controls/theme-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/theme-controls.tsx"
+        }
+      ]
+    },
+    {
       "name": "desktop-download",
       "dependencies": ["@mp-lb/desktop-kit@^0.1.0"],
       "type": "registry:component",

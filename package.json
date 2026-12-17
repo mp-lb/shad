@@ -16,6 +16,7 @@
     "playground:build": "pnpm playground:install && pnpm --filter playground build"
   },
   "dependencies": {
+    "@mp-lb/theme": "workspace:*",
     "@mp-lb/desktop-kit": "0.1.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",

@@ -35,10 +35,8 @@ Installed shadcn component locations: `apps/playground/src/components/ui` (confi
 
 ## Validation
 
-For context changes run `cp AGENTS.md CLAUDE.md` and review matching generated outputs. For component changes, follow the existing component documentation policy and run the configured registry/build checks.
+For component changes, follow the existing component documentation policy and run the configured registry/build checks.
 
 ## Development conventions
 
 Use the shared TypeScript, development, validation, scripts and documentation guidelines in `mplb/knowledge::frameworks/fssstack/standards/` for this repo. This does not select a web scaffold.
-
-Edit `AGENTS.md` and run `cp AGENTS.md CLAUDE.md`. Commit both files together.

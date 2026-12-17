@@ -71,7 +71,11 @@ export function DataJobsDemo() {
               progress: row.progress,
             };
           row.status = "succeeded";
-          return { status: row.status, progress: 3, report: '{"changed": 3}' };
+          return {
+            status: row.status,
+            progress: 3,
+            report: '{\n  "changed": 3\n}',
+          };
         }
         entries.current.unshift({
           _id: id + crypto.randomUUID(),
@@ -82,7 +86,10 @@ export function DataJobsDemo() {
         });
         return {
           status: "succeeded",
-          report: action === "dryRun" ? '{"wouldChange": 3}' : '{"changed": 3}',
+          report:
+            action === "dryRun"
+              ? '{\n  "wouldChange": 3\n}'
+              : '{\n  "changed": 3\n}',
         };
       }}
     />

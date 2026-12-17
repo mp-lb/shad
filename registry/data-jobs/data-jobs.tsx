@@ -46,18 +46,51 @@ type Result = {
 type Execute = (request: Request) => Promise<Result>;
 
 function Report({ text, name }: { text: string; name: string }) {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+
+  async function copyReport() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setMessage("Copied");
+    } catch {
+      setMessage(
+        "Clipboard unavailable. Click the report to select all, then copy.",
+      );
+    }
+  }
+
   return (
     <div className="grid min-w-0 gap-2">
-      <pre className="max-h-80 overflow-auto rounded-md bg-muted p-3 text-xs">
+      <pre className="max-h-80 select-all overflow-auto rounded-md bg-muted p-3 text-xs">
         {text}
       </pre>
-      <a
-        className="w-fit text-sm underline underline-offset-4"
-        download={name + ".json"}
-        href={"data:application/json;charset=utf-8," + encodeURIComponent(text)}
-      >
-        Download JSON report
-      </a>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <a
+          className="underline underline-offset-4"
+          download={name + ".json"}
+          href={
+            "data:application/json;charset=utf-8," + encodeURIComponent(text)
+          }
+        >
+          Download JSON report
+        </a>
+        <Button
+          type="button"
+          variant="link"
+          className="h-auto p-0 font-normal text-inherit underline"
+          onClick={copyReport}
+        >
+          Copy JSON
+        </Button>
+        <span role="status" className="text-muted-foreground">
+          {message}
+        </span>
+      </div>
     </div>
   );
 }

@@ -8,6 +8,7 @@
 @import "@fontsource/spectral/700.css";
 
 :root {
+  color-scheme: light;
   --app-radius: 0px;
   --radius: var(--app-radius);
   --app-font-body: "IBM Plex Sans Variable", sans-serif;
@@ -105,6 +106,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --warm-gray-current-detail: oklch(0.17 0 0);
   --warm-gray-1: oklch(0.147 0.004 49.3);
   --warm-gray-2: oklch(0.214 0.009 43.1);

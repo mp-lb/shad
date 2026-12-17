@@ -134,7 +134,8 @@ export function applyTheme(
 ) {
   const root = document.documentElement
   root.classList.toggle("dark", mode === "dark")
-  root.style.colorScheme = mode
+  // Let the stylesheet take over from any pre-render bootstrap script.
+  if (root.style.colorScheme) root.style.removeProperty("color-scheme")
   root.classList.toggle("theme-cool", temperature === "cool")
   root.classList.toggle("theme-noir", temperature === "noir")
   for (const option of themeFontOptions) {

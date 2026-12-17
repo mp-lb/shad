@@ -17,7 +17,13 @@ test("preferences fall back safely without browser storage", () => {
 
 test("switching tones and fonts clears previous classes and preserves unrelated classes", (t) => {
   const classes = new Set(["desktop"])
-  const style = { colorScheme: "" }
+  const style = {
+    colorScheme: "light",
+    removeProperty(name: string) {
+      assert.equal(name, "color-scheme")
+      this.colorScheme = ""
+    },
+  }
   const classList = {
     toggle(name: string, enabled: boolean) {
       if (enabled) classes.add(name)
@@ -35,11 +41,13 @@ test("switching tones and fonts clears previous classes and preserves unrelated 
     new URL("../packages/theme/styles.css", import.meta.url),
     "utf8",
   )
+  assert.match(css, /:root\s*\{\s*color-scheme: light;/)
+  assert.match(css, /\.dark\s*\{\s*color-scheme: dark;/)
   for (const mode of ["dark", "light"] as const) {
     for (const tone of ["cool", "noir", "warm"] as const) {
       for (const font of themeFontOptions) {
         applyTheme(mode, tone, font.id)
-        assert.equal(style.colorScheme, mode)
+        assert.equal(style.colorScheme, "")
         assert.deepEqual(
           classes,
           new Set([

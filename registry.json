@@ -36,9 +36,17 @@
       "type": "registry:component",
       "title": "Chat Container",
       "description": "A chat viewport with follow behavior, a jump-to-latest button, and typed date-heading helpers.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
-      "categories": ["chat", "ai", "layout"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "categories": [
+        "chat",
+        "ai",
+        "layout"
+      ],
       "files": [
         {
           "path": "registry/chat-container/chat-container.tsx",
@@ -59,8 +67,14 @@
       "type": "registry:component",
       "title": "Message Bubble",
       "description": "Avatar-pluggable chat rows and a subtle responding indicator.",
-      "registryDependencies": ["avatar"],
-      "categories": ["chat", "ai", "display"],
+      "registryDependencies": [
+        "avatar"
+      ],
+      "categories": [
+        "chat",
+        "ai",
+        "display"
+      ],
       "files": [
         {
           "path": "registry/message-bubble/message-bubble.tsx",
@@ -84,8 +98,14 @@
         "@tiptap/starter-kit",
         "lucide-react"
       ],
-      "registryDependencies": ["button"],
-      "categories": ["chat", "ai", "forms"],
+      "registryDependencies": [
+        "button"
+      ],
+      "categories": [
+        "chat",
+        "ai",
+        "forms"
+      ],
       "files": [
         {
           "path": "registry/message-input/message-input.tsx",
@@ -98,9 +118,22 @@
       "type": "registry:component",
       "title": "MDKit Editor",
       "description": "shadcn-rendered markdown editor shell for @mp-lb/mdkit with local and connected variants.",
-      "dependencies": ["@mp-lb/mdkit", "lucide-react"],
-      "registryDependencies": ["badge", "button", "dialog", "tabs", "textarea"],
-      "categories": ["markdown", "editor", "docs"],
+      "dependencies": [
+        "@mp-lb/mdkit",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dialog",
+        "tabs",
+        "textarea"
+      ],
+      "categories": [
+        "markdown",
+        "editor",
+        "docs"
+      ],
       "files": [
         {
           "path": "registry/mdkit-editor/mdkit-editor.tsx",
@@ -113,8 +146,14 @@
       "type": "registry:component",
       "title": "JSON Viewer",
       "description": "Collapsible syntax-colored JSON tree with path copying, search, and expand/collapse controls.",
-      "dependencies": ["lucide-react"],
-      "categories": ["dev-tools", "dashboard", "json"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "categories": [
+        "dev-tools",
+        "dashboard",
+        "json"
+      ],
       "files": [
         {
           "path": "registry/json-viewer/json-viewer.tsx",
@@ -138,8 +177,16 @@
         "@dnd-kit/utilities",
         "lucide-react"
       ],
-      "registryDependencies": ["button", "dialog", "input"],
-      "categories": ["forms", "dashboard", "editor"],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input"
+      ],
+      "categories": [
+        "forms",
+        "dashboard",
+        "editor"
+      ],
       "files": [
         {
           "path": "registry/array-editor/array-editor.tsx",
@@ -159,8 +206,16 @@
         "@dnd-kit/utilities",
         "lucide-react"
       ],
-      "registryDependencies": ["button", "dialog", "input"],
-      "categories": ["forms", "dashboard", "editor"],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input"
+      ],
+      "categories": [
+        "forms",
+        "dashboard",
+        "editor"
+      ],
       "files": [
         {
           "path": "registry/array-editor/array-editor.tsx",
@@ -173,8 +228,15 @@
       "type": "registry:component",
       "title": "Modal",
       "description": "Alert, standard, and fullscreen modal shells with fixed headers, fixed footers, and scrollable bodies.",
-      "registryDependencies": ["button", "dialog"],
-      "categories": ["layout", "dialogs", "dashboard"],
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ],
+      "categories": [
+        "layout",
+        "dialogs",
+        "dashboard"
+      ],
       "files": [
         {
           "path": "registry/modal/modal.tsx",
@@ -187,8 +249,14 @@
       "type": "registry:component",
       "title": "Avatar Stack",
       "description": "Overlapping avatar row with size presets, CSS-variable sizing, an overflow count, and bring-your-own circle content.",
-      "registryDependencies": ["tooltip"],
-      "categories": ["display", "users", "dashboard"],
+      "registryDependencies": [
+        "tooltip"
+      ],
+      "categories": [
+        "display",
+        "users",
+        "dashboard"
+      ],
       "files": [
         {
           "path": "registry/avatar-stack/avatar-stack.tsx",
@@ -201,9 +269,16 @@
       "type": "registry:component",
       "title": "Emoji Picker",
       "description": "A searchable emoji picker in a popover, with a strict single-emoji check for validating stored values.",
-      "dependencies": ["frimousse"],
-      "registryDependencies": ["popover"],
-      "categories": ["forms", "input"],
+      "dependencies": [
+        "frimousse"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "categories": [
+        "forms",
+        "input"
+      ],
       "files": [
         {
           "path": "registry/emoji-picker/emoji-picker.tsx",
@@ -220,9 +295,17 @@
       "type": "registry:component",
       "title": "UI States",
       "description": "Reusable loading, empty, error, retry, success and page-not-found states with a MAP Lab dotmatrix loader.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
-      "categories": ["feedback", "dashboard", "layout"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "categories": [
+        "feedback",
+        "dashboard",
+        "layout"
+      ],
       "files": [
         {
           "path": "registry/ui-states/full-screen-loading.tsx",
@@ -376,9 +459,17 @@
       "type": "registry:component",
       "title": "Structured Log Viewer",
       "description": "Expandable structured event log viewer with configurable dot-path headline fields and raw JSON detail rows.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["https://shad.mplb.dev/r/json-viewer.json"],
-      "categories": ["dev-tools", "dashboard", "observability"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://shad.mplb.dev/r/json-viewer.json"
+      ],
+      "categories": [
+        "dev-tools",
+        "dashboard",
+        "observability"
+      ],
       "files": [
         {
           "path": "registry/structured-log-viewer/structured-log-viewer.tsx",
@@ -391,8 +482,14 @@
       "type": "registry:component",
       "title": "Inspector",
       "description": "Compact floating inspector, docked debugger, mini tabs, metric grids, and list primitives for localhost development tools.",
-      "dependencies": ["lucide-react"],
-      "categories": ["dev-tools", "dashboard", "debugging"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "categories": [
+        "dev-tools",
+        "dashboard",
+        "debugging"
+      ],
       "files": [
         {
           "path": "registry/inspector/inspector.tsx",
@@ -405,8 +502,14 @@
       "type": "registry:component",
       "title": "Debugger",
       "description": "Compact runtime data panel and optional docked debugger wrapper for local development state.",
-      "dependencies": ["lucide-react"],
-      "categories": ["dev-tools", "dashboard", "debugging"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "categories": [
+        "dev-tools",
+        "dashboard",
+        "debugging"
+      ],
       "files": [
         {
           "path": "registry/inspector/inspector.tsx",
@@ -424,7 +527,10 @@
       "type": "registry:component",
       "title": "Full Screen State",
       "description": "A full-screen layout for user-provided content and actions.",
-      "categories": ["feedback", "layout"],
+      "categories": [
+        "feedback",
+        "layout"
+      ],
       "files": [
         {
           "path": "registry/full-screen-state/full-screen-state.tsx",
@@ -485,6 +591,25 @@
         },
         {
           "path": "registry/maplab-sign-in/maplab-initials.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-jobs",
+      "type": "registry:component",
+      "title": "Data jobs",
+      "description": "Search and run admin jobs with JSON inputs and history.",
+      "dependencies": [
+        "cmdk"
+      ],
+      "registryDependencies": [
+        "button",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/data-jobs/data-jobs.tsx",
           "type": "registry:component"
         }
       ]

@@ -3,18 +3,15 @@
 
 .theme-sample {
   background: var(--warm-gray-1);
-  color: var(--foreground);
+  /* The docs .dark rule overrides --foreground. This token keeps the sample neutral. */
+  color: var(--sidebar-accent-foreground);
 }
 
 /* The light sample can be nested inside the docs site's dark root. */
-.theme-sample.light {
+.theme-sample.light:not(.theme-noir) {
   color: oklch(0.145 0 0);
 }
 
 .theme-sample.light.theme-warm {
   background: oklch(0.976 0.006 58);
-}
-
-.theme-sample.theme-noir {
-  color: var(--foreground);
 }

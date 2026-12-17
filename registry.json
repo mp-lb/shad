@@ -614,6 +614,22 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "file-input",
+      "type": "registry:component",
+      "title": "File input",
+      "description": "Upload private attachments and save their IDs with a form.",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/file-input/file-input.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

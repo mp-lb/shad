@@ -620,7 +620,7 @@ function JsonViewer({
               </h3>
             )}
             {isExpandable && (
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+              <span className="rounded-md bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                 {countEntries(data)} {type === "array" ? "items" : "keys"}
               </span>
             )}

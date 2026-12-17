@@ -168,7 +168,7 @@ const MessageInputMention = Node.create({
       mergeAttributes(HTMLAttributes, {
         "data-message-input-mention": "",
         class: cn(
-          "inline-flex items-center rounded-full px-1.5 py-0.5 text-sm font-semibold leading-none",
+          "inline-flex items-center rounded-md px-1.5 py-0.5 text-sm font-semibold leading-none",
           getMentionColorClassName(String(HTMLAttributes.color ?? "blue")),
         ),
       }),
@@ -1046,7 +1046,7 @@ export function MessageInput({
       >
         {selectedCommand ? (
           <div className="flex items-center gap-2 border-b px-3 py-2">
-            <div className="flex min-w-0 items-center gap-2 rounded-full border bg-muted/40 px-2.5 py-1 text-xs">
+            <div className="flex min-w-0 items-center gap-2 rounded-md border bg-muted/40 px-2.5 py-1 text-xs">
               <Sparkles className="size-3.5 shrink-0 text-muted-foreground" />
               <span className="truncate font-medium">{selectedCommand.label}</span>
               <button
@@ -1082,7 +1082,7 @@ export function MessageInput({
                   onClick={onAttachmentClick}
                   disabled={disabled}
                   aria-label={attachmentLabel}
-                  className="size-8 rounded-full"
+                  className="size-8 rounded-md"
                 >
                   <Plus className="size-4" />
                 </Button>
@@ -1102,7 +1102,7 @@ export function MessageInput({
                 aria-label={speechInputLabel}
                 aria-pressed={isListening}
                 className={cn(
-                  "size-8 rounded-full",
+                  "size-8 rounded-md",
                   isListening &&
                     "bg-muted text-foreground hover:bg-muted",
                 )}
@@ -1119,7 +1119,7 @@ export function MessageInput({
               size="icon"
               disabled={!canSubmit}
               aria-label={submitLabel}
-              className="size-9 rounded-full"
+              className="size-9 rounded-md"
             >
               {isSubmitting ? (
                 <Loader2 className="size-4 animate-spin" />

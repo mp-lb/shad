@@ -55,6 +55,7 @@ export const renderDesktopDownload = (
       </details>
     </div>
     <small data-download-details>Choose your operating system</small>
+    ${available.some(({ format, url }) => format === "rpm" && url.startsWith("https://github.com/mp-lb/releases/")) ? '<small><a href="https://mplb.dev/linux.html">Linux installation and RPM verification</a></small>' : ""}
   </div>`;
 };
 

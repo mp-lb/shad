@@ -8,7 +8,7 @@ export default function DesktopDownloadPage() {
       <div className="flex flex-col gap-6">
         <PageHeader
           title="Desktop Download"
-          description="Recommend a desktop installer and offer every available package in a dropdown."
+          description="Recommend a desktop installer and link to Linux installation instructions for MAP Lab releases."
           install="pnpm dlx shadcn@latest add https://shad.mplb.dev/r/desktop-download.json"
         />
         <DesktopDownloadDemo />

@@ -77,3 +77,10 @@ test("keeps downloads accessible before enhancement and escapes input", () => {
   assert.doesNotMatch(html, /javascript:/);
   assert.match(renderDesktopDownload([], "https://example.com"), /currently unavailable/);
 });
+
+test("only links MAP Lab trust guidance for its own RPMs", () => {
+  const url = "https://github.com/mp-lb/releases/releases/download/v1/app.rpm";
+  const rpm = { ...downloads[0]!, format: "rpm" as const, url };
+  assert.match(renderDesktopDownload([rpm], url), /mplb.dev\/linux.html/);
+  assert.doesNotMatch(renderDesktopDownload(downloads, url), /mplb.dev\/linux.html/);
+});

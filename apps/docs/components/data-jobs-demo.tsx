@@ -6,6 +6,9 @@ export function DataJobsDemo() {
   const entries = useRef<
     {
       _id: string;
+      revision?: number;
+      resumable?: boolean;
+      progress?: number;
       startedAt: string;
       actor: string;
       mode: string;
@@ -17,6 +20,7 @@ export function DataJobsDemo() {
       jobs={[
         {
           id: "sizes",
+          batched: true,
           title: "Repair file sizes",
           description: "Recalculate byte counts for a batch of files.",
           analysis: true,
@@ -34,7 +38,7 @@ export function DataJobsDemo() {
           initial: "{}",
         },
       ]}
-      execute={async ({ action, id }) => {
+      execute={async ({ action, id, runId }) => {
         const rows = entries.current.filter((row) => row._id.startsWith(id));
         if (action === "history")
           return {
@@ -44,6 +48,31 @@ export function DataJobsDemo() {
         if (action === "prepare")
           return { token: "demo", report: '{"pending": 3}' };
         if (action === "analyze") return { report: '{"pending": 3}' };
+        if (id === "sizes" && (action === "advance" || action === "run")) {
+          const row = rows.find((row) => row._id === runId) ?? {
+            _id: id + crypto.randomUUID(),
+            startedAt: new Date().toISOString(),
+            actor: "Demo",
+            mode: "run",
+            status: "running",
+            progress: 0,
+            revision: 0,
+            resumable: false,
+          };
+          if (!runId) entries.current.unshift(row);
+          row.resumable = false;
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          row.progress = (row.progress ?? 0) + 1;
+          row.revision = row.progress;
+          row.resumable = row.progress < 3;
+          if (row.resumable)
+            return {
+              next: { id, runId: row._id, revision: row.revision },
+              progress: row.progress,
+            };
+          row.status = "succeeded";
+          return { status: row.status, progress: 3, report: '{"changed": 3}' };
+        }
         entries.current.unshift({
           _id: id + crypto.randomUUID(),
           startedAt: new Date().toISOString(),

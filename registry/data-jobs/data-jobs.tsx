@@ -12,21 +12,31 @@ type Job = {
   dryRun: boolean;
   destructive: boolean;
   initial: string;
+  batched?: boolean;
 };
+type Pointer = { id: string; runId: string; revision: number };
 type Request = {
+  runId?: string;
+  revision?: number;
   id: string;
-  action: "analyze" | "dryRun" | "history" | "prepare" | "run";
+  action: "analyze" | "dryRun" | "history" | "prepare" | "run" | "advance";
   json: string;
   token?: string;
   acceptDataLoss?: boolean;
 };
 type Result = {
+  next?: Pointer;
+  progress?: number;
   token?: string;
   report?: string;
   status?: string;
   count?: number;
   entries?: {
     _id: string;
+    revision?: number;
+    resumable?: boolean;
+    progress?: number;
+    batches?: number;
     startedAt: string;
     actor: string;
     mode: string;
@@ -63,6 +73,14 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
   const [error, setError] = useState("");
   const [revision, refresh] = useState(0);
   const [historyError, setHistoryError] = useState(false);
+  const stop = useRef(false);
+  const [pausing, setPausing] = useState(false);
+  useEffect(
+    () => () => {
+      stop.current = true;
+    },
+    [],
+  );
   const client = useRef(execute);
   useEffect(() => {
     client.current = execute;
@@ -95,33 +113,42 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
     setResult(undefined);
     setAnalysis(undefined);
   }
-  async function act(action: Request["action"]) {
+  async function act(action: Request["action"], resume?: Pointer) {
     if (busy) return;
+    stop.current = false;
+    setPausing(false);
     setBusy(action);
     setError("");
     setToken(undefined);
     setAccepted(false);
     setResult(undefined);
     try {
-      JSON.parse(json);
-      const response = await execute({
-        id: job.id,
-        action,
-        json,
-        token,
-        acceptDataLoss: accepted,
-      });
+      if (!resume) JSON.parse(json);
+      let response = await execute(
+        resume
+          ? { ...resume, action: "advance", json: "{}" }
+          : { id: job.id, action, json, token, acceptDataLoss: accepted },
+      );
+      while (response.next && !stop.current) {
+        setResult(response);
+        response = await client.current({
+          ...response.next,
+          action: "advance",
+          json: "{}",
+        });
+      }
       if (action === "analyze" || action === "prepare") {
         setAnalysis(job.analysis ? response.report : undefined);
         setToken(response.token);
       } else {
         setResult(response);
-        if (action === "run") setAnalysis(undefined);
+        if (action === "run" || action === "advance") setAnalysis(undefined);
       }
     } catch (e) {
       setError(
-        (action === "run" ? "Check history before retrying. " : "") +
-          (e instanceof Error ? e.message : "Request failed"),
+        (action === "run" || action === "advance"
+          ? "Check history before retrying. "
+          : "") + (e instanceof Error ? e.message : "Request failed"),
       );
     } finally {
       setBusy(undefined);
@@ -130,7 +157,18 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
   }
   const panel =
     "grid min-w-0 gap-3 rounded-xl border bg-card p-5 text-card-foreground";
-  const running = history?.entries?.some((entry) => entry.status === "running");
+  const activeRun = history?.entries?.find(
+    (entry) => entry.status === "running",
+  );
+  const running = !!activeRun;
+  const driving = job.batched && (busy === "run" || busy === "advance");
+  const resume =
+    activeRun?.resumable && activeRun.revision !== undefined
+      ? { id: job.id, runId: activeRun._id, revision: activeRun.revision }
+      : undefined;
+  const progress = driving
+    ? result?.progress
+    : (activeRun?.progress ?? result?.progress);
   const last = history?.entries?.find((entry) => entry.mode === "run");
   return (
     <div className="grid min-w-0 gap-4 text-sm">
@@ -147,7 +185,7 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
           <Textarea
             className="min-h-28 font-mono"
             spellCheck={false}
-            disabled={!!busy}
+            disabled={!!busy || running}
             value={json}
             onChange={(event) => {
               reset();
@@ -185,7 +223,7 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
             This job permanently deletes data.
           </p>
         )}
-        {!analysis && (
+        {!analysis && !running && !driving && (
           <p>
             {job.analysis
               ? "No analysis yet. Review will check the current state."
@@ -209,7 +247,27 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
           </label>
         )}
         <div className="flex flex-wrap gap-2">
-          {token ? (
+          {driving ? (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={pausing}
+              onClick={() => {
+                stop.current = true;
+                setPausing(true);
+              }}
+            >
+              {pausing ? "Pausing after this batch…" : "Pause"}
+            </Button>
+          ) : resume ? (
+            <Button
+              type="button"
+              disabled={!!busy}
+              onClick={() => void act("advance", resume)}
+            >
+              Resume
+            </Button>
+          ) : token ? (
             <>
               <Button
                 type="button"
@@ -245,11 +303,21 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
             </>
           )}
         </div>
-        {(busy || running) && (
+        {job.batched && (
+          <p className="text-muted-foreground">
+            {progress !== undefined && (
+              <>Processed {progress.toLocaleString()} · </>
+            )}
+            {resume && !busy
+              ? "Ready to resume with the original inputs."
+              : "Closing this tab stops requests after the current batch."}
+          </p>
+        )}
+        {(busy || (running && !resume)) && (
           <p role="status">
             {busy === "dryRun"
               ? "Simulating changes…"
-              : busy === "run" || running
+              : busy === "run" || busy === "advance" || running
                 ? "Running…"
                 : "Checking…"}
           </p>
@@ -297,7 +365,13 @@ function JobDetails({ job, execute }: { job: Job; execute: Execute }) {
                       {entry.mode === "run" ? "Live" : "Dry run"}
                     </td>
                     <td className="pr-4">{entry.actor}</td>
-                    <td>{entry.status}</td>
+                    <td>
+                      {entry.resumable && !driving
+                        ? "Ready to resume"
+                        : entry.status}
+                      {entry.batches !== undefined &&
+                        " · " + entry.batches + " batches"}
+                    </td>
                   </tr>
                 ))}
               </tbody>

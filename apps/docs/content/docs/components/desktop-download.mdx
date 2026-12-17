@@ -13,9 +13,18 @@ pnpm dlx shadcn@latest add https://shad.mplb.dev/r/desktop-download.json
 
 <DesktopDownloadDemo />
 
-Pass only published installers. Each option includes a platform, a package label, an HTTPS URL, and optionally a Linux package format (`deb`, `rpm`, `appimage` or `flatpak`) and an architecture (`arm64` or `x64`). The main action recommends a matching option when the browser identifies the platform: the Linux architecture and distro come from the user agent (an AppImage when the distro is unknown; a Flatpak is listed but never recommended), and on macOS `detectMacArch` checks for Apple Silicon or Intel, since every Mac browser reports "Intel Mac OS X". When it can't tell, Apple Silicon is recommended and Intel stays in the list. The disclosure lists every available package and works without JavaScript. If there are no available packages, the component displays an unavailable state.
+Pass only published installers. Each option includes a platform, a package label, an HTTPS URL, and optionally a Linux package format (`deb`, `rpm`, `appimage` or `flatpak`) and an architecture (`arm64` or `x64`). The main action recommends a matching option when the browser identifies the platform: the Linux architecture and distro come from the user agent (an AppImage when the distro is unknown; a Flatpak is listed but never recommended), and on macOS `detectMacArch` checks for Apple Silicon or Intel, since every Mac browser reports "Intel Mac OS X". When it can't tell, both architectures stay in the list without a recommendation. The disclosure lists every available package and works without JavaScript. If there are no available packages, the component displays an unavailable state.
 
-For apps released by ArcNet, `arcnetDesktopInstallers(slug)` lists every installer name with its label, platform, format and architecture: offer the names present in the app's release feed.
+For ArcNet releases, read the app's public feed on the server or in the browser. The same helper supports Electron and Tauri.
+
+```tsx
+import { getDesktopDownloads } from "@mp-lb/desktop-kit/downloads";
+
+const { downloads, releaseUrl } = await getDesktopDownloads("forum");
+return downloads.length
+  ? <DesktopDownloadButton downloads={downloads} releaseUrl={releaseUrl} />
+  : <a href={releaseUrl}>Check for releases</a>;
+```
 
 Static sites can generate markup with `renderDesktopDownload`, include `desktop-download.css`, and call `enhanceDesktopDownload` in the browser.
 

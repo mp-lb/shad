@@ -34,8 +34,8 @@ test("lists every installer ArcNet releases", () => {
   );
 });
 
-test("recommends the Mac build for the chip, Apple Silicon when unknown", () => {
-  assert.equal(recommended("Macintosh; Intel Mac OS X 10_15_7"), "app-arm64.dmg");
+test("recommends the Mac build for the chip, no default when unknown", () => {
+  assert.equal(recommended("Macintosh; Intel Mac OS X 10_15_7"), undefined);
   assert.equal(recommended("Macintosh; Intel Mac OS X 10_15_7", "x64"), "app-x64.dmg");
   assert.equal(recommended("Macintosh", "arm64"), "app-arm64.dmg");
 });
@@ -55,7 +55,7 @@ test("falls back when the platform is unsupported or its package is missing", ()
   const withoutRpm = downloads.filter(({ format }) => format !== "rpm");
   assert.equal(recommended("Fedora Linux x86_64", undefined, withoutRpm), undefined);
   const flatpakOnly = downloads.filter(({ format }) => format === "flatpak");
-  assert.equal(recommended("Linux x86_64", undefined, flatpakOnly), "app-linux-x86_64.flatpak");
+  assert.equal(recommended("Linux x86_64", undefined, flatpakOnly), undefined);
   const debOnly = downloads.filter(({ format }) => format === "deb");
   assert.equal(recommended("Linux x86_64", undefined, debOnly), "app-linux-amd64.deb");
   const intelMac = downloads.filter(({ name }) => !name.includes("arm64.dmg"));

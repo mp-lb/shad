@@ -1,12 +1,14 @@
-import { arcnetDesktopInstallers } from "../../../registry/desktop-download/arcnet-desktop-installers";
+import { getDesktopDownloads } from "@mp-lb/desktop-kit/downloads";
 import { DesktopDownloadButton } from "../../../registry/desktop-download/DesktopDownloadButton";
 
-const releaseUrl = "https://github.com/mp-lb/releases/releases/latest";
-const downloads = arcnetDesktopInstallers("forum").map(({ name, ...installer }) => ({
-  ...installer,
-  url: `${releaseUrl}/download/${name}`,
-}));
+export async function DesktopDownloadDemo() {
+  const release = await getDesktopDownloads("forum", {
+    fetch: (url, init) => fetch(url, { ...init, next: { revalidate: 300 } }),
+  });
 
-export function DesktopDownloadDemo() {
-  return <DesktopDownloadButton downloads={downloads} releaseUrl={releaseUrl} />;
+  return release.downloads.length ? (
+    <DesktopDownloadButton {...release} />
+  ) : (
+    <a href={release.releaseUrl}>Check for Forum releases</a>
+  );
 }

@@ -17,6 +17,9 @@ importers:
       '@dnd-kit/utilities':
         specifier: ^3.2.2
         version: 3.2.2(react@19.2.6)
+      '@mp-lb/desktop-kit':
+        specifier: 0.1.0
+        version: 0.1.0(react@19.2.6)(vite@8.0.16(@types/node@25.9.1)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.20.6)(yaml@2.8.1))
       '@mp-lb/mdkit':
         specifier: ^0.2.5
         version: 0.2.5(@floating-ui/dom@1.7.6)(@tiptap/extensions@3.23.5(@tiptap/core@3.23.5(@tiptap/pm@3.23.5))(@tiptap/pm@3.23.5))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(prosemirror-model@1.25.7)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(y-protocols@1.0.7(yjs@13.6.30))
@@ -1260,6 +1263,20 @@ packages:
     resolution: {integrity: sha512-kUgS+ABSu2AEDmm0YX6bZ892hPXA/r9UgIqZSwFcvIYoyI2TuXK2KP2cF6pFyebykBMq9A+J1WwkQXDwDwVjcw==}
     engines: {node: '>=22'}
     hasBin: true
+
+  '@mp-lb/desktop-kit@0.1.0':
+    resolution: {integrity: sha512-b15FnkHbQncZSm0iBnadtKDs3JDNmb05u703z82djnoEPSyXrBc06nYdB8M0IRlUexRAzWSbzbPTy5ywaEi6ew==}
+    peerDependencies:
+      electron: '>=35'
+      react: '>=18'
+      vite: '>=7'
+    peerDependenciesMeta:
+      electron:
+        optional: true
+      react:
+        optional: true
+      vite:
+        optional: true
 
   '@mp-lb/forum-secrets@0.2.7':
     resolution: {integrity: sha512-hXZmMa4jQuRGb03e8k1Z3BV04YUAlBA4Nt3G0MGIxjW3yiinRpqrm+X/voNOu15d+hVnZxf59ZH2QPrzB3F64A==}
@@ -5920,6 +5937,11 @@ snapshots:
     dependencies:
       commander: 14.0.3
       zod: 4.4.1
+
+  '@mp-lb/desktop-kit@0.1.0(react@19.2.6)(vite@8.0.16(@types/node@25.9.1)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.20.6)(yaml@2.8.1))':
+    optionalDependencies:
+      react: 19.2.6
+      vite: 8.0.16(@types/node@25.9.1)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.20.6)(yaml@2.8.1)
 
   '@mp-lb/forum-secrets@0.2.7': {}
 

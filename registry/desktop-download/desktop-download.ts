@@ -61,7 +61,7 @@ export const renderDesktopDownload = (
 
 // Picks the installer for the visitor's OS, architecture and Linux distro.
 // Mac browsers don't say which chip they run on, so pass macArch when it's
-// known (see detectMacArch); otherwise Apple Silicon is recommended.
+// known (see detectMacArch); otherwise show both options.
 export const recommendDesktopDownload = <
   Option extends Pick<DesktopDownload, "platform" | "format" | "arch">,
 >(
@@ -76,6 +76,7 @@ export const recommendDesktopDownload = <
     return options.find(({ platform }) => platform === "windows");
 
   if (/Macintosh|Mac OS X/i.test(userAgent)) {
+    if (!macArch) return undefined;
     const mac = options.filter(({ platform }) => platform === "macos");
     const find = (arch: DesktopDownload["arch"]) =>
       mac.find((option) => (option.arch ?? "arm64") === arch);
@@ -104,7 +105,7 @@ export const recommendDesktopDownload = <
   return (
     linux.find(({ format }) => format === "appimage") ??
     linux.find(({ format }) => format === "deb") ??
-    linux[0]
+    linux.find(({ format }) => format !== "flatpak")
   );
 };
 
@@ -147,7 +148,8 @@ export const enhanceDesktopDownload = (
   };
 
   // Mac browsers don't say which chip they run on, so look closer.
-  if (recommend()?.platform === "macos")
+  recommend();
+  if (/Macintosh|Mac OS X/i.test(userAgent) && !/Mobile|iPhone|iPad|iPod/i.test(userAgent))
     void detectMacArch(navigator, root.ownerDocument).then((arch) => {
       if (arch) recommend(arch);
     });

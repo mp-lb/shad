@@ -5,6 +5,7 @@
   "items": [
     {
       "name": "desktop-download",
+      "dependencies": ["@mp-lb/desktop-kit@^0.1.0"],
       "type": "registry:component",
       "title": "Desktop Download",
       "description": "A split download button with OS recommendations and a no-script list of available installers.",

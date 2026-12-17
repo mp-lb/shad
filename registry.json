@@ -631,6 +631,22 @@
       ]
     },
     {
+      "name": "file-explorer",
+      "type": "registry:component",
+      "title": "File explorer",
+      "description": "Review storage usage and file retention.",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/file-explorer/file-explorer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "file-input",
       "type": "registry:component",
       "title": "File input",

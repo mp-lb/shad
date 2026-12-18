@@ -10,3 +10,5 @@ pnpm dlx shadcn@latest add https://shad.mplb.dev/r/file-explorer.json
 ```
 
 Pass the authorized page returned by fileMaintenance.browse. Keep cursor history in the parent and set busy during requests. Filtering only searches the current page. The component has no storage credentials or delete actions.
+
+Use the server's dashboard method to include owner links and totals across all pages. Provide onKeepChange, onDownload or onDeleteExpired to enable individual controls. A manual hold protects a file independently of its links. Always recheck deletion eligibility on the server. Use toolbar for upload controls and renderActions for application-specific owner changes. Keep signed URLs out of page data.
